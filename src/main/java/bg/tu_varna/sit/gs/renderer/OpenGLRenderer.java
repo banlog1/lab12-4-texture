@@ -1,5 +1,6 @@
 package bg.tu_varna.sit.gs.renderer;
 
+import bg.tu_varna.sit.gs.demo.Danni;
 import bg.tu_varna.sit.gs.camera.Camera;
 import bg.tu_varna.sit.gs.scene.Scene;
 import bg.tu_varna.sit.gs.scene.SceneObject;
@@ -17,6 +18,7 @@ public class OpenGLRenderer implements Renderer {
         ResourceLoader resourceLoader = new ResourceLoader();
 
         glEnable(GL_DEPTH_TEST);
+        glClearColor(Danni.BACKGROUND.x, Danni.BACKGROUND.y, Danni.BACKGROUND.z, 1f);
         shader = new ShaderProgram(
                 resourceLoader.loadResource("shaders/vertexShader.vert"),
                 resourceLoader.loadResource("shaders/fragmentShader.frag")
@@ -31,6 +33,9 @@ public class OpenGLRenderer implements Renderer {
     @Override
     public void render(Scene scene, Camera camera) {
         shader.use();
+        shader.setUniform("globalAmbientLight", Danni.LIGHT);
+        shader.setUniform("repeatU", Danni.REPEAT_U);
+        shader.setUniform("repeatV", Danni.REPEAT_V);
 
         shader.setUniform("viewMatrix", camera.getViewMatrix());
         shader.setUniform("projectionMatrix", camera.getProjectionMatrix());

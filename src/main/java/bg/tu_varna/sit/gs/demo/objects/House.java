@@ -1,10 +1,11 @@
 package bg.tu_varna.sit.gs.demo.objects;
 
-import bg.tu_varna.sit.gs.demo.assets.RectangleGeometry;
-import bg.tu_varna.sit.gs.demo.assets.TriangleGeometry;
+import bg.tu_varna.sit.gs.demo.Danni;
+import bg.tu_varna.sit.gs.demo.assets.LGeometry;
+import bg.tu_varna.sit.gs.material.Texture;
 import bg.tu_varna.sit.gs.mesh.DrawMode;
 import bg.tu_varna.sit.gs.mesh.Mesh;
-import bg.tu_varna.sit.gs.model.ModelElement;
+import bg.tu_varna.sit.gs.model.TexturedModelElement;
 import bg.tu_varna.sit.gs.scene.SceneObject;
 
 public class House extends SceneObject {
@@ -14,13 +15,9 @@ public class House extends SceneObject {
         }
 
         private void buildHouse() {
-            Mesh baseMesh = new Mesh(DrawMode.TRIANGLES, new RectangleGeometry());
-            ModelElement rectangle = new ModelElement(baseMesh);
-            getModel().addElement(rectangle);
-
-            Mesh roofMesh = new Mesh(DrawMode.TRIANGLES, new TriangleGeometry());
-            ModelElement triangle = new ModelElement(roofMesh);
-            getModel().addElement(triangle);
+            Mesh mesh = new Mesh(DrawMode.TRIANGLES, new LGeometry());
+            Texture tex = new Texture("textures/" + Danni.TEXTURE);
+            getModel().addElement(new TexturedModelElement(mesh, tex));
         }
 
         @Override

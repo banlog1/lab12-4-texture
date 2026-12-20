@@ -1,9 +1,11 @@
 #version 460 core
 
 layout (location = 0) in vec3 aPos;
-layout (location = 1) in vec3 aColor;
+layout (location = 1) in vec2 aTexCoord;
 
-out vec3 vertexColor;
+out vec2 TexCoord;
+uniform float repeatU;
+uniform float repeatV;
 
 uniform mat4 modelMatrix;
 uniform mat4 viewMatrix;
@@ -11,5 +13,5 @@ uniform mat4 projectionMatrix;
 
 void main() {
     gl_Position = projectionMatrix * viewMatrix * modelMatrix * vec4(aPos, 1.0);
-    vertexColor = aColor;
+    TexCoord = aTexCoord * vec2(repeatU, repeatV);
 }
